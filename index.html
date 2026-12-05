@@ -1,149 +1,315 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Focinho Feliz - ONG de Cães</title>
-    <link rel="icon" href="imagens/logo.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+
+    <!-- CSS do Leaflet para o mapa interativo -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <!-- CSS principal do projeto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho fixo -->
     <header class="topo">
-      <a href="#inicio" class="logo">
-        <img
-          src="imagens/logo.svg"
-          alt="Logo da ONG Focinho Feliz"
-          width="48"
-          height="48"
-        />
-        Focinho Feliz
-      </a>
-      <nav class="menu">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre Nós</a>
-        <a href="#projetos">Nossos Projetos</a>
-        <a href="#doar">Como Doar</a>
-        <a href="#contato">Contato</a>
-      </nav>
+        <div class="container topo-conteudo">
+            <a href="#inicio" class="logo-link">
+                <img src="logo.svg" alt="Logo Focinho Feliz" class="logo-img">
+                <span class="logo-texto">Focinho Feliz</span>
+            </a>
+
+            <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="menu-principal" class="menu" aria-label="Menu principal">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#doar">Doar</a>
+                <a href="#voluntario">Voluntário</a>
+                <a href="#mapa">Mapa</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
     </header>
 
     <main>
-      <section id="inicio" class="banner">
-        <div class="banner-texto">
-          <h1>Um focinho feliz começa com um lar.</h1>
-          <p>
-            Resgatamos cães abandonados, cuidamos da saúde deles e ajudamos cada
-            um a encontrar uma família.
-          </p>
-          <a href="#doar" class="botao">Ajude agora</a>
-        </div>
-        <img
-          src="imagens/banner.jpg"
-          alt="Cachorro feliz correndo na praia"
-          class="banner-foto"
-        />
-      </section>
+        <!-- Banner principal -->
+        <section id="inicio" class="banner">
+            <div class="container banner-conteudo">
+                <div class="banner-texto">
+                    <h1>Um focinho feliz começa com um lar.</h1>
+                    <p>Resgatamos, cuidamos e encontramos famílias cheias de amor para cães abandonados em Sousa e região.</p>
+                    <a href="#doar" class="btn-principal">Ajude agora</a>
+                </div>
+                <div class="banner-imagem">
+                    <img src="banner.jpg" alt="Cachorro feliz resgatado pela ONG">
+                </div>
+            </div>
+        </section>
 
-      <section id="sobre" class="bloco">
-        <h2>Sobre Nós</h2>
+        <!-- Sobre Nós -->
+        <section id="sobre" class="sobre">
+            <div class="container sobre-conteudo">
+                <div class="sobre-texto">
+                    <h2>Sobre Nós</h2>
+                    <p>Desde 2015, a ONG Focinho Feliz atua na proteção animal, oferecendo abrigo temporário, cuidados veterinários, castração e feiras de adoção responsável.</p>
+                    <p>Nosso trabalho só é possível graças ao apoio de doadores e voluntários que acreditam em uma segunda chance para cada animal.</p>
+                </div>
+                <ul class="numeros">
+                    <li>
+                        <strong>950+</strong>
+                        <span>Cães adotados</span>
+                    </li>
+                    <li>
+                        <strong>2.100</strong>
+                        <span>Castrações</span>
+                    </li>
+                    <li>
+                        <strong>10 anos</strong>
+                        <span>De história</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-        <div class="sobre">
-          <article>
-            <h3>A nossa causa</h3>
-            <p>
-              No Brasil, milhões de cães vivem nas ruas. Muitos foram
-              abandonados pelos donos e passam fome, frio e sofrem com doenças.
-            </p>
-            <p>
-              A Focinho Feliz nasceu em 2015 para mudar essa história:
-              resgatamos, tratamos, castramos e colocamos os cães para adoção
-              responsável.
-            </p>
-          </article>
-          <ul class="numeros">
-            <li><strong>950</strong> cães adotados</li>
-            <li><strong>2.100</strong> castrações</li>
-            <li><strong>60</strong> voluntários</li>
-          </ul>
-        </div>
-      </section>
+        <!-- Nossos Projetos -->
+        <section id="projetos" class="projetos">
+            <div class="container">
+                <h2>Nossos Projetos</h2>
+                <div class="projetos-grid">
+                    <article class="card-projeto">
+                        <img src="resgate.jpg" alt="Resgate de cães de rua">
+                        <div>
+                            <h3>Resgate de cães de rua</h3>
+                            <p>Atendimento rápido a cães em situação de risco ou abandono.</p>
+                        </div>
+                    </article>
 
-      <section id="projetos" class="bloco fundo-azul">
-        <h2>Nossos Projetos</h2>
-        <div class="projetos">
-          <article class="projeto">
-            <img src="imagens/galeria/resgate.jpg" alt="Cachorro resgatado olhando para a câmera" />
-            <div class="projeto-texto">
-              <h3>Resgate de cães de rua</h3>
-              <p>Buscamos cães abandonados ou feridos e levamos para tratamento.</p>
-            </div>
-          </article>
-          <article class="projeto">
-            <img src="imagens/galeria/castracao.jpg" alt="Beagle sorrindo depois da castração" />
-            <div class="projeto-texto">
-              <h3>Mutirão de castração</h3>
-              <p>Castração gratuita para evitar novas ninhadas nas ruas.</p>
-            </div>
-          </article>
-          <article class="projeto">
-            <img src="imagens/galeria/vacinacao.jpg" alt="Filhote de corgi" />
-            <div class="projeto-texto">
-              <h3>Vacinação de filhotes</h3>
-              <p>Todos os filhotes recebem vacinas e vermífugo antes da adoção.</p>
-            </div>
-          </article>
-          <article class="projeto">
-            <img src="imagens/galeria/feira-adocao.jpg" alt="Cachorro com uma flor na boca" />
-            <div class="projeto-texto">
-              <h3>Feira de adoção</h3>
-              <p>Todo sábado na praça, com cães prontos para um novo lar.</p>
-            </div>
-          </article>
-          <article class="projeto">
-            <img src="imagens/galeria/passeios.jpg" alt="Dois cachorros correndo numa estrada de terra" />
-            <div class="projeto-texto">
-              <h3>Passeio com voluntários</h3>
-              <p>Voluntários levam os cães para correr e brincar ao ar livre.</p>
-            </div>
-          </article>
-          <article class="projeto">
-            <img src="imagens/galeria/lar-temporario.jpg" alt="Filhote correndo na grama" />
-            <div class="projeto-texto">
-              <h3>Lar temporário</h3>
-              <p>Famílias cuidam de um cão por algumas semanas até a adoção.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+                    <article class="card-projeto">
+                        <img src="castracao.jpg" alt="Mutirão de castração">
+                        <div>
+                            <h3>Mutirão de castração</h3>
+                            <p>Controle populacional gratuito para famílias de baixa renda.</p>
+                        </div>
+                    </article>
 
-      <section id="doar" class="bloco">
-        <h2>Como Doar</h2>
-        <ul class="doacoes">
-          <li>
-            <h3>PIX</h3>
-            <p>Chave <b>doe@focinhofeliz.org</b>. Qualquer valor ajuda.</p>
-          </li>
-          <li>
-            <h3>Ração</h3>
-            <p>Deixe ração, cobertores ou remédios na nossa sede.</p>
-          </li>
-          <li>
-            <h3>Apadrinhe</h3>
-            <p>Com R$ 40 por mês você cuida de um cão até ele ser adotado.</p>
-          </li>
-        </ul>
-      </section>
+                    <article class="card-projeto">
+                        <img src="vacinacao.jpg" alt="Vacinação de filhotes">
+                        <div>
+                            <h3>Vacinação de filhotes</h3>
+                            <p>Imunização completa antes de encaminhar os cães para adoção.</p>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto">
+                        <img src="feira-adocao.jpg" alt="Feira de adoção">
+                        <div>
+                            <h3>Feira de adoção</h3>
+                            <p>Eventos mensais para aproximar nossos cães de novos tutores.</p>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto">
+                        <img src="passeios.jpg" alt="Passeio com voluntários">
+                        <div>
+                            <h3>Passeio com voluntários</h3>
+                            <p>Socialização e exercícios semanais com os cães do abrigo.</p>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto">
+                        <img src="lar-temporario.jpg" alt="Lar temporário">
+                        <div>
+                            <h3>Lar temporário</h3>
+                            <p>Acolhimento provisório enquanto o cão se recupera para adoção.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como Doar + Calculadora de Impacto e Cotação -->
+        <section id="doar" class="doacoes">
+            <div class="container">
+                <h2>Como Doar</h2>
+                <ul class="lista-doacoes">
+                    <li>
+                        <h3>PIX</h3>
+                        <p>Chave: <strong id="chave-pix">contato@focinhofeliz.org.br</strong></p>
+                        <button type="button" id="btn-copiar-pix" class="btn-secundario">Copiar chave PIX</button>
+                    </li>
+                    <li>
+                        <h3>Ração</h3>
+                        <p>Recebemos doações de ração para filhotes e adultos diretamente em nossa sede.</p>
+                    </li>
+                    <li>
+                        <h3>Apadrinhe</h3>
+                        <p>Ajude mensalmente com os custos de vacinas, vermífugos e consultas veterinárias.</p>
+                    </li>
+                </ul>
+
+                <!-- Calculadora dinâmica com AwesomeAPI -->
+                <div class="calculadora-box" id="calculadora-doacao">
+                    <h3>Simule o Impacto da sua Doação</h3>
+                    <p>Digite um valor em Real (R$) para ver quantos cães você ajuda e quanto isso representa em moeda internacional (cotação em tempo real).</p>
+
+                    <div class="botoes-rapidos">
+                        <button type="button" class="btn-valor" data-valor="25">R$ 25</button>
+                        <button type="button" class="btn-valor ativo" data-valor="50">R$ 50</button>
+                        <button type="button" class="btn-valor" data-valor="100">R$ 100</button>
+                        <button type="button" class="btn-valor" data-valor="200">R$ 200</button>
+                    </div>
+
+                    <div class="calculadora-input-grupo">
+                        <label for="valor-doacao">Valor da doação (R$):</label>
+                        <input type="number" id="valor-doacao" min="1" step="1" value="50" placeholder="Ex: 50">
+                    </div>
+
+                    <div id="resultado-doacao" class="resultado-grid">
+                        <div class="card-resultado">
+                            <span class="resultado-label">Impacto direto</span>
+                            <strong id="texto-impacto">Alimenta 5 cães por 1 dia</strong>
+                            <small id="texto-detalhe-impacto">Equivalente a 5 kg de ração ou 1 dose de vacina.</small>
+                        </div>
+                        <div class="card-resultado">
+                            <span class="resultado-label">Em Dólar (USD)</span>
+                            <strong id="valor-usd">US$ --</strong>
+                            <small id="cotacao-usd">Carregando cotação...</small>
+                        </div>
+                        <div class="card-resultado">
+                            <span class="resultado-label">Em Euro (EUR)</span>
+                            <strong id="valor-eur">€ --</strong>
+                            <small id="cotacao-eur">Carregando cotação...</small>
+                        </div>
+                    </div>
+                    <p id="status-cotacao" class="status-cotacao">Consultando AwesomeAPI...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seja um Voluntário (Validação + ViaCEP) -->
+        <section id="voluntario" class="voluntario">
+            <div class="container">
+                <h2>Seja um Voluntário</h2>
+                <p class="secao-subtitulo">Preencha seus dados abaixo. Ao informar o CEP, seu endereço será preenchido automaticamente.</p>
+
+                <form id="form-voluntario" class="form-voluntario" novalidate>
+                    <div class="form-linha">
+                        <div class="campo-grupo">
+                            <label for="nome">Nome completo *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                            <span class="erro-msg" id="erro-nome"></span>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+                            <span class="erro-msg" id="erro-email"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-linha">
+                        <div class="campo-grupo">
+                            <label for="telefone">Telefone / WhatsApp *</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(83) 99999-9999" required>
+                            <span class="erro-msg" id="erro-telefone"></span>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="senha">Senha do Portal (mín. 6 caracteres) *</label>
+                            <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+                            <span class="erro-msg" id="erro-senha"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-linha">
+                        <div class="campo-grupo">
+                            <label for="cep">CEP *</label>
+                            <input type="text" id="cep" name="cep" maxlength="9" placeholder="Ex: 58800-000" required>
+                            <span class="erro-msg" id="erro-cep"></span>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="rua">Rua / Logradouro</label>
+                            <input type="text" id="rua" name="rua" placeholder="Preenchido pelo CEP">
+                        </div>
+                    </div>
+
+                    <div class="form-linha form-linha-3">
+                        <div class="campo-grupo">
+                            <label for="bairro">Bairro</label>
+                            <input type="text" id="bairro" name="bairro" placeholder="Bairro">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" placeholder="Cidade">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="uf">UF</label>
+                            <input type="text" id="uf" name="uf" maxlength="2" placeholder="PB">
+                        </div>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="area-interesse">Como você gostaria de ajudar?</label>
+                        <select id="area-interesse" name="area-interesse">
+                            <option value="Passeio com voluntários">Passeio e socialização com cães</option>
+                            <option value="Feira de adoção">Apoio em feiras de adoção</option>
+                            <option value="Lar temporário">Lar temporário</option>
+                            <option value="Resgate">Apoio em resgates e transporte</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-principal btn-enviar">Enviar Cadastro</button>
+
+                    <div id="feedback-voluntario" class="feedback-voluntario" hidden></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Mapa Interativo com Leaflet.js -->
+        <section id="mapa" class="mapa-secao">
+            <div class="container">
+                <h2>Onde Atuamos</h2>
+                <p class="secao-subtitulo">Clique nos botões abaixo para localizar nossa sede e pontos de atuação em Sousa - PB.</p>
+
+                <div class="mapa-controles">
+                    <button type="button" class="btn-ponto ativo" data-ponto="sede">Sede da ONG</button>
+                    <button type="button" class="btn-ponto" data-ponto="feira">Feira de Adoção</button>
+                    <button type="button" class="btn-ponto" data-ponto="clinica">Clínica Parceira</button>
+                </div>
+
+                <div id="mapa-ong" class="mapa-ong" aria-label="Mapa interativo da ONG Focinho Feliz"></div>
+            </div>
+        </section>
     </main>
 
+    <!-- Rodapé -->
     <footer id="contato" class="rodape">
-      <h2>Contato</h2>
-      <address>
-        <p><b>Endereço:</b> Av. dos Latidos, 120 - Sousa, PB</p>
-        <p><b>Telefone:</b> (31) 90000-1234</p>
-        <p><b>E-mail:</b> contato@focinhofeliz.org</p>
-        <p><b>Horário:</b> segunda a sábado, das 8h às 18h</p>
-      </address>
-      <p class="copyright">&copy; 2026 Focinho Feliz - ONG de proteção aos cães</p>
+        <div class="container rodape-conteudo">
+            <address>
+                <strong>Focinho Feliz - ONG de Cães</strong><br>
+                Av. dos Latidos, 120 - Centro, Sousa - PB<br>
+                Telefone: (83) 99999-1234<br>
+                E-mail: contato@focinhofeliz.org.br<br>
+                Atendimento: Seg a Sáb, das 08h às 17h
+            </address>
+            <p class="copyright">&copy; 2026 Focinho Feliz. Todos os direitos reservados.</p>
+        </div>
     </footer>
-  </body>
+
+    <!-- Botão voltar ao topo (controlado via JS) -->
+    <button type="button" id="btn-topo" class="btn-topo" aria-label="Voltar ao topo">↑ Topo</button>
+
+    <!-- Biblioteca Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Script principal da aplicação (arquivo separado) -->
+    <script src="script.js" defer></script>
+</body>
 </html>
